@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WILDQUEST 3D — Lost Valley</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07130f;color:#fff;font-family:system-ui,Arial}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:12px 12px auto;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.panel{background:#071a16d9;border:1px solid #ffffff2b;border-radius:12px;padding:10px 13px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0005}
+#brand{font-weight:900;letter-spacing:1px;color:#f6d17b}#stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.stat{font-size:13px}.stat b{color:#f6d17b}
+#mission{position:fixed;left:12px;top:76px;max-width:270px;font-size:13px;line-height:1.45}
+#mission strong{color:#a6e6bd}
+#mapwrap{position:fixed;right:12px;top:76px;width:160px}#map{width:100%;height:auto;display:block;border-radius:7px;background:#143c2b}
+#help{position:fixed;left:12px;bottom:12px;font-size:12px;line-height:1.7}
+kbd{background:#ffffff20;border:1px solid #ffffff40;border-radius:4px;padding:1px 5px;color:#f6d17b}
+#actions{position:fixed;right:12px;bottom:12px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:48%}
+button{border:1px solid #ffffff40;background:#102d24;color:white;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}button:hover{background:#24523d}button.primary{background:#c58a36;color:#1b1408}
+#message{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:#071a16ed;border:1px solid #f6d17b;border-radius:10px;padding:11px 16px;display:none;font-weight:700}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#04110dbb,#04110df0);padding:18px}
+#startbox{width:min(570px,95vw);text-align:center;padding:26px}
+h1{font-size:clamp(30px,6vw,52px);margin:0;color:#f6d17b;letter-spacing:2px}
+#startbox p{line-height:1.6;color:#d9e7dc}
+#startbox button{margin-top:10px;padding:13px 24px}
+#touch{display:none;position:fixed;bottom:95px;left:12px;grid-template-columns:repeat(3,42px);gap:4px}
+@media(max-width:700px){#help{display:none}#mission{top:135px;max-width:44vw}#mapwrap{top:135px;width:115px}.stat{font-size:11px;padding:7px}#actions{max-width:60%}button{font-size:11px;padding:8px}#touch{display:grid}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div id="brand" class="panel">🌿 WILDQUEST 3D</div>
+ <div id="stats">
+  <div class="panel stat">❤️ Lives <b id="lives">5</b></div>
+  <div class="panel stat">Health <b id="health">100</b>%</div>
+  <div class="panel stat">⭐ Points <b id="points">0</b></div>
+  <div class="panel stat">🍎 Food <b id="food">0</b></div>
+ </div>
+</div>
+<div id="mission" class="panel"><strong>MISSION: FIND HOME</strong><br>Explore the forest, collect food and reach the golden home marker. Avoid dangerous wildlife.</div>
+<div id="mapwrap" class="panel"><strong style="font-size:12px;color:#a6e6bd">VALLEY MAP</strong><canvas id="map" width="140" height="110"></canvas></div>
+<div id="help" class="panel"><b style="color:#a6e6bd">CONTROLS</b><br><kbd>W A S D</kbd> Move · Mouse drag camera<br><kbd>SPACE</kbd> Jump · <kbd>E</kbd> Collect<br><kbd>F</kbd> First aid (5 points) · <kbd>SHIFT</kbd> Run<br><kbd>R</kbd> Reset position</div>
+<div id="actions"><button onclick="collect()">Collect (E)</button><button onclick="firstAid()">First Aid (F)</button><button onclick="jump()">Jump</button><button class="primary" onclick="resetGame()">Restart</button></div>
+<div id="touch"><button onclick="touchMove(0,-1)">▲</button><button onclick="jump()">↟</button><button onclick="touchMove(0,1)">▼</button><button onclick="touchMove(-1,0)">◀</button><button onclick="collect()">E</button><button onclick="touchMove(1,0)">▶</button></div>
+<div id="message"></div>
+<div id="start"><div id="startbox" class="panel"><h1>WILDQUEST 3D</h1><p><b>THE LOST VALLEY</b><br>A 3D forest survival adventure. Collect food, earn points, protect your health and find your way home.</p><p>First playable browser prototype · Human Explorer</p><button class="primary" onclick="begin()">START ADVENTURE</button></div></div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
